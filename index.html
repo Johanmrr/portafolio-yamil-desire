@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('color-scheme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ff5c5c" />
+    <meta
+      name="description"
+      content="Portafolio creativo de Yamil Desire Avila — Estudiante de Multimedia (ITLA), diseño gráfico, ilustración digital y contenido visual para redes sociales."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_DO" />
+    <meta property="og:site_name" content="Yamil Desire Avila — Portafolio" />
+    <meta property="og:title" content="Yamil Desire Avila — Diseño Gráfico, Multimedia & Ilustración" />
+    <meta
+      property="og:description"
+      content="Campañas visuales 4:5, identidad de marca, contenido para redes sociales e ilustración digital. Portafolio creativo 2026."
+    />
+    <meta property="og:image" content="./og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Portafolio 2026 de Yamil Desire Avila — Diseño Gráfico, Multimedia e Ilustración"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Yamil Desire Avila — Diseño Gráfico, Multimedia & Ilustración" />
+    <meta
+      name="twitter:description"
+      content="Campañas visuales 4:5, identidad de marca, contenido para redes sociales e ilustración digital."
+    />
+    <meta name="twitter:image" content="./og-cover.png" />
+    <title>Yamil Desire Avila — Diseño Gráfico, Multimedia & Ilustración</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
