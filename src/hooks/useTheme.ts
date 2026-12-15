@@ -4,26 +4,20 @@ type Scheme = 'light' | 'dark'
 
 const STORAGE_KEY = 'color-scheme'
 
-function getSystemScheme(): Scheme {
-  if (typeof window === 'undefined') return 'light'
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
-
-function getStoredScheme(): Scheme | null {
+function getStoredScheme(): Scheme {
   try {
-    const value = localStorage.getItem(STORAGE_KEY)
-    return value === 'light' || value === 'dark' ? value : null
+    return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light'
   } catch {
-    return null
+    return 'light'
   }
 }
 
-function applyMetaScheme(scheme: Scheme | null) {
+function applyMetaScheme(scheme: Scheme) {
   const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')
   if (meta) {
-    meta.content = scheme ?? 'light dark'
+    meta.content = scheme
   }
-  document.documentElement.style.colorScheme = scheme ?? 'light dark'
+  document.documentElement.style.colorScheme = scheme
 }
 
 export function useTheme() {
@@ -32,8 +26,7 @@ export function useTheme() {
 
     const handleStorage = (event: StorageEvent) => {
       if (event.key === STORAGE_KEY) {
-        const next = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : null
-        applyMetaScheme(next)
+        applyMetaScheme(event.newValue === 'dark' ? 'dark' : 'light')
       }
     }
 
@@ -42,21 +35,20 @@ export function useTheme() {
   }, [])
 
   const toggleTheme = useCallback(() => {
-    const system = getSystemScheme()
-    const current = getStoredScheme() ?? system
+    const current = getStoredScheme()
     const target: Scheme = current === 'dark' ? 'light' : 'dark'
 
     try {
-      if (target === system) {
+      if (target === 'light') {
         localStorage.removeItem(STORAGE_KEY)
-        applyMetaScheme(null)
       } else {
-        localStorage.setItem(STORAGE_KEY, target)
-        applyMetaScheme(target)
+        localStorage.setItem(STORAGE_KEY, 'dark')
       }
     } catch {
       applyMetaScheme(target)
+      return
     }
+    applyMetaScheme(target)
   }, [])
 
   return { toggleTheme }

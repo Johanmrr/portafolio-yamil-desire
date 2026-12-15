@@ -241,7 +241,7 @@ export function NavbarAndHero({ onToggleTheme }: NavbarAndHeroProps) {
         <div className="relative flex flex-col justify-center bg-coral-panel px-7 sm:px-12 lg:px-10 xl:px-14 2xl:px-18 py-11 lg:pt-20 lg:pb-8 text-white">
           <div className="mx-auto w-full max-w-lg text-center lg:mx-0 lg:text-left">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/95">
-              Portafolio 2026
+              Portafolio Creativo
             </span>
             <h1 className="mt-4 font-serif text-[clamp(1.9rem,3.3vw,3.15rem)] leading-[1.12] font-semibold tracking-tight text-white">
               {PROFILE.heroHeadline}

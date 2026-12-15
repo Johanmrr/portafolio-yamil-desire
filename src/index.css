@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(:root:has(> head > meta[name="color-scheme"][content="dark"]) *));
+
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --color-canvas: light-dark(#ffffff, #0e1015);
   --color-surface: light-dark(#faf9f8, #161922);
   --color-surface-elevated: light-dark(#ffffff, #1d212d);
@@ -149,15 +151,6 @@ body {
 
 .theme-icon-dark {
   display: inline-flex;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-light {
-    display: inline-flex;
-  }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-dark {
-    display: none;
-  }
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-light {
